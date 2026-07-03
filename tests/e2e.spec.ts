@@ -20,9 +20,18 @@ const test = base.extend<TestFixtures>({
     /**
      * Executable path depends on root package name!
      */
-    let executablePattern = 'dist/*/root{,.*}';
-    if (platform === 'darwin') {
-      executablePattern += '/Contents/*/root';
+    let executablePattern: string;
+    switch (platform) {
+      case 'darwin':
+        executablePattern = 'dist/*/root{,.*}/Contents/*/root';
+        break;
+      case 'linux':
+      case 'freebsd':
+      case 'win32':
+        executablePattern = 'dist/*/root{,.*}';
+        break;
+      default:
+        throw new Error(`Unsupported platform for e2e executable discovery: ${platform}`);
     }
 
     const [executablePath] = globSync(executablePattern);

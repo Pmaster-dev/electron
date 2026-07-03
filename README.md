@@ -59,6 +59,22 @@ When designing this template, I tried to keep it minimal, using the platform's n
 - The configured workflow will check the types for each push and PR.
 - Code signing supported. See [code-signing documentation](https://www.electron.build/code-signing.html).
 
+### Platform support
+
+The template currently separates platform support into three levels:
+
+- **Tested**: Windows, macOS, Linux.
+- **Experimental**: FreeBSD (development and runtime compatibility only).
+- **Unsupported**: all other platforms.
+
+Current CI coverage is for:
+
+- `ubuntu-latest`
+- `windows-latest`
+- `macos-latest`
+
+FreeBSD is not part of the CI matrix yet.
+
 ### Auto-update
 
 Each time you push changes to the `main` branch,
@@ -101,6 +117,19 @@ There is only one requirement: the template expects to import renderer by `@app/
 > you may need to slightly change the [dev-mode.js](packages/dev-mode.js) script to run it correctly.
 
 ## How It works
+
+### FreeBSD use cases and limitations
+
+The current FreeBSD target is **best effort / experimental**:
+
+- You can use the template for local development on FreeBSD.
+- You can run unpackaged or directory-style builds for internal testing.
+- You can use this setup for BSD-oriented internal tools where manual distribution is acceptable.
+
+Known limitation:
+
+- Installer packaging is configured for Linux (`deb`) and standard Windows/macOS flows only.
+- FreeBSD installer packaging is not configured by default in `electron-builder.mjs`.
 
 ### Compile executable
 
