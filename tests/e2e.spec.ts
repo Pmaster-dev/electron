@@ -23,12 +23,14 @@ const test = base.extend<TestFixtures>({
     let executablePattern: string;
     switch (platform) {
       case 'darwin':
-        executablePattern = 'dist/*/root{,.*}/Contents/*/root';
+        executablePattern = 'dist/*/root{,.*}/Contents/MacOS/root';
         break;
       case 'linux':
       case 'freebsd':
+        executablePattern = 'dist/*/root';
+        break;
       case 'win32':
-        executablePattern = 'dist/*/root{,.*}';
+        executablePattern = 'dist/*/root.exe';
         break;
       default:
         throw new Error(`Unsupported platform for e2e executable discovery: ${platform}`);
