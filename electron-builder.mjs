@@ -14,6 +14,10 @@ export default /** @type import('electron-builder').Configuration */
     target: ['deb'],
   },
   /**
+   * FreeBSD packaging is not configured by default.
+   * The template currently treats FreeBSD as experimental runtime/dev compatibility only.
+   */
+  /**
    * It is recommended to avoid using non-standard characters such as spaces in artifact names,
    * as they can unpredictably change during deployment, making them impossible to locate and download for update.
    */

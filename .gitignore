@@ -1,6 +1,7 @@
 node_modules
 .DS_Store
 dist
+test-results
 *.local
 thumbs.db
 
